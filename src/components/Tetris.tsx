@@ -252,10 +252,11 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
     pauseGameTimer();
   }, [hasLevelBegun, showHowToPlay]);
 
-  // Refocus board when no overlays are open
+  // Refocus board when no overlays are open. It reruns when a level begins,
+  // because the board only appears then: until START, there's none to focus.
   useEffect(() => {
     const anyOverlayOpen = showHowToPlay || showResultsScreen || showGameOverScreen || gameOver;
-    if (anyOverlayOpen) return;
+    if (!hasLevelBegun || anyOverlayOpen) return;
 
     let rafId: number | null = null;
     let attempts = 0;
@@ -276,7 +277,7 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
     return () => {
       if (rafId != null) window.cancelAnimationFrame(rafId);
     };
-  }, [gameOver, showGameOverScreen, showHowToPlay, showResultsScreen]);
+  }, [gameOver, hasLevelBegun, showGameOverScreen, showHowToPlay, showResultsScreen]);
 
   useEffect(() => {
     if (showResultsScreen) fadeMasterAudio(0, 2000);
@@ -420,6 +421,7 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
       setDropTime(iDropIntervalTime / (iLevel + 1));
       setPushIdx(0);
     },
+    onKeyUpSideArrow: () => setPushIdx(0),
   });
 
   /**

@@ -13,6 +13,7 @@ type UseTetrisControlsArgs = {
   onBombDrop: () => void;
   onActivateZone: () => void;
   onKeyUpDownArrow: () => void;
+  onKeyUpSideArrow: () => void;
 };
 
 export function useTetrisControls({
@@ -26,6 +27,7 @@ export function useTetrisControls({
   onBombDrop,
   onActivateZone,
   onKeyUpDownArrow,
+  onKeyUpSideArrow,
 }: UseTetrisControlsArgs) {
   const onKeyDown = useCallback(
     ({ keyCode }: KeyEvent) => {
@@ -57,9 +59,12 @@ export function useTetrisControls({
 
       if (keyCode === 40) {
         onKeyUpDownArrow();
+      } else if (keyCode === 37 || keyCode === 39) {
+        // The board leans with a sideways move; letting go sets it straight.
+        onKeyUpSideArrow();
       }
     },
-    [gameOver, onKeyUpDownArrow, showHowToPlay]
+    [gameOver, onKeyUpDownArrow, onKeyUpSideArrow, showHowToPlay]
   );
 
   return { onKeyDown, onKeyUp };
