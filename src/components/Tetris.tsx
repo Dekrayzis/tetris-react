@@ -38,6 +38,8 @@ const fxGameOver = new UIfx(sfx_GameOver, { volume: 0.7 });
 
 const iDropIntervalTime = 500;
 const HOW_TO_PLAY_STORAGE_KEY = 'tetris-react:how-to-play-ack';
+// Space and the arrow keys.
+const GAME_KEYS = new Set([32, 37, 38, 39, 40]);
 
 type LevelDataItem = {
   levelNum?: number;
@@ -492,7 +494,17 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
   useInterval(() => drop(), dropTime);
 
   return (
-    <StyledTetrisWrapper role="button" tabIndex={0} onKeyDown={(e: any) => controls.onKeyDown(e)} onKeyUp={controls.onKeyUp}>
+    <StyledTetrisWrapper
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e: any) => {
+        // The game's keys play the game, never scroll the page (or a page
+        // the game is framed in).
+        if (GAME_KEYS.has(e.keyCode)) e.preventDefault();
+        controls.onKeyDown(e);
+      }}
+      onKeyUp={controls.onKeyUp}
+    >
       {isLevelComplete && getLevelData.levelNum === 7 ? <CompletedText title="COMPLETED GAME" quit={quitGame} /> : null}
 
       {hasLevelBegun ? (

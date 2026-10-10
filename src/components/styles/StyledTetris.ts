@@ -17,6 +17,9 @@ export const StyledTetris = styled.div`
   max-width: 1600px;  
 `;
 
+// The board is 25vw wide and centred, so its edges sit 12.5vw either side of
+// the middle. The columns stand 30px outside those edges, so they clear the
+// board at any window width (and land where they always did at 1920px).
 export const LeftColumn = styled.div`
   width: 100%;
   max-width: 200px;
@@ -24,7 +27,7 @@ export const LeftColumn = styled.div`
   padding: 0 20px;
   position: absolute;
   bottom: 12%;
-  left: 25.5%;
+  right: calc(50% + 12.5vw + 30px);
 `;
 
 export const RightColumn = styled.div`
@@ -34,5 +37,5 @@ export const RightColumn = styled.div`
   padding: 0 20px;
   position: absolute;
   bottom: 16%;
-  right: 25.5%;
+  left: calc(50% + 12.5vw + 30px);
 `;
