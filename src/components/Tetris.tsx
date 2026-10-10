@@ -38,8 +38,11 @@ const fxGameOver = new UIfx(sfx_GameOver, { volume: 0.7 });
 
 const iDropIntervalTime = 500;
 const HOW_TO_PLAY_STORAGE_KEY = 'tetris-react:how-to-play-ack';
-// Space and the arrow keys.
-const GAME_KEYS = new Set([32, 37, 38, 39, 40]);
+// The arrow keys (Space isn't a game control).
+const GAME_KEYS = new Set([37, 38, 39, 40]);
+// Keys pressed in these belong to them (Space presses a button, arrows move
+// the caret), so the game leaves them alone.
+const INTERACTIVE_TAGS = new Set(['INPUT', 'TEXTAREA', 'BUTTON', 'SELECT']);
 
 type LevelDataItem = {
   levelNum?: number;
@@ -449,6 +452,8 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
     setLevelComplete(false);
     setLevelStarted(false);
     setGameOverScreen(false);
+    // An unsubmitted high-score entry doesn't carry into the new game.
+    setDisplayNameBox(false);
 
     didPauseForHowToPlayRef.current = false;
     startLevel();
@@ -499,8 +504,10 @@ const Tetris: React.FC<Props> = ({ backToMain, highScores }) => {
       tabIndex={0}
       onKeyDown={(e: any) => {
         // The game's keys play the game, never scroll the page (or a page
-        // the game is framed in).
-        if (GAME_KEYS.has(e.keyCode)) e.preventDefault();
+        // the game is framed in), unless they're aimed at a button or field.
+        const target = e.target as HTMLElement;
+        const inControl = INTERACTIVE_TAGS.has(target.tagName) || target.isContentEditable;
+        if (!inControl && GAME_KEYS.has(e.keyCode)) e.preventDefault();
         controls.onKeyDown(e);
       }}
       onKeyUp={controls.onKeyUp}
