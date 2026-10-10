@@ -99,7 +99,7 @@ const TitleScreen = ({start}) => {
                 <TitleBackdrop />
             </div>
             <Content>
-                <img className="tetris-logo" src="/assets/tetris-logo.png" alt="logo" />
+                <img className="tetris-logo" src={`${import.meta.env.BASE_URL}assets/tetris-logo.png`} alt="logo" />
                 <Button
                     callback={handleStart}
                     isStartBtn
