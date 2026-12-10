@@ -21,7 +21,14 @@
     "uifx": "^2.0.7"
   },
   "overrides": {
-    "undici": "^6.24.0"
+    "undici": "^6.29.1",
+    "websocket-driver": "^0.8.3",
+    "protobufjs": "^7.6.6",
+    "@protobufjs/utf8": "^1.1.1",
+    "@grpc/grpc-js": "^1.14.5",
+    "nanoid": "^3.3.18",
+    "postcss": "^8.5.23",
+    "source-map-js": "^1.2.2"
   },
   "devDependencies": {
     "@types/react": "^18.0.0",
